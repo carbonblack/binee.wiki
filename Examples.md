@@ -1,1 +1,0 @@
-This is a collection of examples showcasing Binee's features.
