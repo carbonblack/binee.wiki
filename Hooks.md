@@ -1,4 +1,3 @@
-##Hook Format
 Binee's hook system follows a common format across the entire project. Each hook emulates a single function within a dynamically loaded library, and are broken into 2 categories: _Partial_ hooks and _Full_ hooks.
 * Partial hooks capture the proper function parameters for tracking purposes, but allow the function to continue forward without intervention from Binee.
 * Full hooks have the the same base functionality as partial hooks and instead will divert the function call out of the Unicorn emulator and into Binee. 
