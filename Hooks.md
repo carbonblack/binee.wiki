@@ -27,6 +27,7 @@ Full hooks follow the same format as partial hooks, but also provide a `Fn` key 
 ```golang
 func(emu *WinEmulator, instruction *Instruction) bool
 ```
+
 Here is the scaffold for Windows emulator hooks:
 ```golang
 emu.AddHook("<lib name>", "<function name>", &Hook{
@@ -36,7 +37,7 @@ emu.AddHook("<lib name>", "<function name>", &Hook{
         return createdHookElsewhere(emu, in, <args values>...)(emu, in)
     },
 })
-    ```
+```
 These functions will almost always return some variation of the SkipFunction*() methods within windows/hooks.go, which have the necessary return type as outlined above. In fact, if we just want to skip over the function call and provide a static return value (or no return value), a full hook could be in the format:
 ```golang
 emu.AddHook("<lib name>", "<function name>", &Hook{
