@@ -59,5 +59,5 @@ From here Binee should have everything it needs to emulate a binary.
 If you want to emulate a different Windows version, follow the same steps as above, but change the `win10_32` folder to the proper version/bitness. If you want this different version to be the default for anytime Binee is ran, change the value of the `root` key in `config/win.yaml`
 
 #### Registry
-For Windows, the binee configuration file allows mocking the registry. Under the `registry` key in `config/win/yaml`, keys and values can be defined for the emulation of a binary. This is particularly useful for samples that may need certain keys to exist and be populated in order to be emulated properly.
+For Windows, the binee configuration file allows mocking the registry. Under the `registry` key in `config/win.yaml`, keys and values can be defined for the emulation of a binary. This is particularly useful for samples that may need certain keys to exist and be populated in order to be emulated properly.
 
