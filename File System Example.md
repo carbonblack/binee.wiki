@@ -1,6 +1,6 @@
 This example showcases Binee's mock filesystem handling. We have hooked certain Windows API calls for creating and writing files so we can trick the sample into thinking it is writing to an arbitrary file on disk, when in fact is saved in a temporary directory.
 
-The sample in this example is a piece of malware belonging to the Parite family. SHA256 hash is `eccfc9c6005f16179edad51e0ddc937e2b5f6be85fa0dbb39cd310a5b31f6e1c`. Two major characteristics we want to focus on in this demo of this binary are that it is obfuscated (it will deobfuscate on run), and when it is deobfuscated it will write a DLL stored in the binary to disk. It will later load the DLL from disk and attempt to use functionality with the DLL, but that is not the focus of this demo.
+The sample in this example is a piece of *malware* belonging to the Parite family. SHA256 hash is `eccfc9c6005f16179edad51e0ddc937e2b5f6be85fa0dbb39cd310a5b31f6e1c`. Two major characteristics we want to focus on in this demo of this binary are that it is obfuscated (it will deobfuscate on run), and when it is deobfuscated it will write a DLL stored in the binary to disk. It will later load the DLL from disk and attempt to use functionality with the DLL, but that is not the focus of this demo.
 
 ##Writing file to disk
 We use Binee's standard functionality to see the DLL being written to disk:

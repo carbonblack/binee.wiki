@@ -208,5 +208,30 @@ esp -->  0xb7fefbc0 = 0x40145d
 [1] 0x2196d690: F TerminateProcess(hProcess = 0xffffffff, uExitCode = 0xc0000409) = 0xffffffff
 
 ```
-
-
+## apiset Resolution [-A]
+Binee is able to resolve the mapping of Windows apisets to their proper DLL. This is functionality added by Microsoft in Windows 8.
+To show all mappings, derived from apisetschema.dll in System32:
+```
+root@b5a411b1b3da:~/go/src/binee# ./binee -A
+api-ms-win-core-processtopology-obsolete-l1-1 [kernel32.dll]
+api-ms-win-security-credentials-l1-1 [sechost.dll]
+api-ms-win-service-winsvc-l1-2 [sechost.dll]
+ext-ms-win-deployment-productenumerator-l1-1 [productenumerator.dll]
+ext-ms-win-hyperv-devicevirtualization-l1-1 []
+ext-ms-win-shell-directory-l1-1 [windows.storage.dll]
+api-ms-win-core-com-private-l1-1 [combase.dll]
+ext-ms-win-hostactivitymanager-hostidstore-l1-1 [rmclient.dll]
+ext-ms-win-msimg-draw-l1-1 [msimg32.dll]
+ext-ms-win-casting-device-l1-1 []
+api-ms-win-core-console-l3-1 [kernelbase.dll]
+api-ms-win-deprecated-apis-advapi-l1-1 []
+ext-ms-win-dwmapidxgi-ext-l1-1 [dwmapi.dll]
+ext-ms-win-uxtheme-themes-l1-1 [uxtheme.dll]
+api-ms-win-core-comm-l1-1 [kernelbase.dll]
+ext-ms-win-networking-teredo-l1-1 [windows.networking.connectivity.dll]
+ext-ms-win-profile-extender-l1-1 [userenv.dll]
+ext-ms-win-rometadata-dispenser-l1-1 [rometadata.dll]
+ext-ms-win-rtcore-ntuser-dc-access-l1-1 [user32.dll]
+ext-ms-win-shell32-shellcom-l1-1 [windows.storage.dll]
+...
+```
