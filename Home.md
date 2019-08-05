@@ -1,4 +1,4 @@
-# binee (Binary Emulation Environment)
+# Binee (Binary Emulation Environment)
 
 Binee is a complete binary emulation environment that focuses on introspection
 of all IO operations. Primary goals for this project are to provide a flexible
