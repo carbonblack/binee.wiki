@@ -4,7 +4,7 @@ Binee is a complete binary emulation environment that focuses on introspection
 of all IO operations. Primary goals for this project are to provide a flexible
 environment for determining a binaries side effects on the system.
 
-The goals Binee tries to solve are the following:
+The goals Binee aims to solve are the following:
 
 1. Realistic loading of a PE file and its required dependencies. The users land
    memory should look as close to a real execution as possible.
