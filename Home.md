@@ -24,12 +24,10 @@ Microsoft.**
 
 # Developing in Docker container
 
-Build with the following docker command `docker build -t trml-binee .`
+Build with the following docker command `docker build -t binee .`
 
 ```
-docker run -it -v $PWD:/trml/go/src/binee trml-binee bash
-
-root@e8302cbe1613:/# cd /trml/go/src/binee
+docker run -it -v $PWD:/bineedev/go/src/binee binee bash
 
 root@2b0fee41629f:~/go/src/binee# go get
 root@2b0fee41629f:~/go/src/binee# go build
