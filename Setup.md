@@ -6,7 +6,7 @@ To build the container, run the following docker command within the root of the 
 `docker build -t binee .`
 
 To run your newly built docker container,
-`docker run -it -v $PWD:/trml/go/src/binee -v <path to malware directory>:/malware binee bash`
+`docker run -it -v $PWD:/bineedev/go/src/binee -v <path to malware directory>:/malware binee bash`
 
 From here all that's left is to get the dependencies for the project and build binee.
 ```shell
