@@ -1,15 +1,15 @@
 Being a process emulator, Binee does not follow loading of processes exactly as the operating system would, but has its own way of setting up emulation. In most cases, every structure is built and stored in the emulator memory before execution starts, whereas in something like the Windows loader, it will create proper process structures and do the parsing as it starts the process.
 # Bitness and Platform
-Binee currently supports only 32-bit Windows, but there is already much of the code that supports both 32-bit and 64-bit for this platform. There are plans to incorporate more 64-bit logic into binee, but considering a large portin of malware still use 32 bit that became the priority for this tool. The core functionality of Binee relies on 64-bit primitive types, so most of what's needed is to add logic for handling 64 bit memory for various hooks and core functionality.
+Binee currently supports only 32-bit Windows, but there is already much of the code that supports both 32-bit and 64-bit for this platform. There are plans to incorporate more 64-bit logic into Binee, but considering a large portion of malware still use 32 bit that became the priority for this tool. The core functionality of Binee relies on 64-bit primitive types, so most of what's needed is to add logic for handling 64 bit memory for various hooks and core functionality.
 
-# File Heirarchy
+# File Hierarchy
 ## binee/config
-This is where the default and example configuration files are located, packaged with the repo.
+This is where the default and example configuration files are located, packaged with the repository.
 ## binee/core
 ### ./cpu.go
 This is where we define the CPU manager we implemented for Binee. The CPU manager keeps track of heap and stack addresses and size, the bitness of the CPU (32 or 64 bit, represented as a integer counting the number of bytes). It also has references to the unicorn emulator itself. Register structures for handling 32 and 64 bit registers also exist in this file, along with supporting methods. It also has methods for printing out the Stack and Registers when in debug-verbose mode (`-vv`).
 ### ./heap.go
-This where Binee's memory manager lives. Any heap operation that is done during emulation, whether hooked or otherwise (Heap Manager also deals with Windows HANDLEs), is done by the memory manager. This includes many of the malloc/free/etc functions that you would expect for a heap.
+This where Binee's memory manager lives. Any heap operation that is done during emulation, whether hooked or otherwise (Heap Manager also deals with Windows HANDLEs), is done by the memory manager. This includes many of the malloc/free/etc. functions that you would expect for a heap.
 ## binee/pefile
 This folder contains the parsing code for PE files.
 ## binee/scripts
@@ -40,11 +40,11 @@ Sample PE and associated DLL's (static, from headers) are parsed and loaded into
 When parsing the PE, Binee will also recursively parse any DLL's that are listed in the headers of the PE (or subsequent DLL's), updating the Import Address Table for each parsed file to point to the right place in memory.
 
 ## ApiSets
-Since around Windows 7, Microsoft added an abstraction layer DLL function reference, called Apisets. These are included at compile time and add a resolution layer to any function calls. The parsing of these apisets to resolve the proper DLL does occur in binee, source is located in [pefile.go](https://github.com/carbonblack/binee/blob/master/pefile/pefile.go)
+Since around Windows 7, Microsoft added an abstraction layer DLL function reference, called Apisets. These are included at compile time and add a resolution layer to any function calls. The parsing of these apisets to resolve the proper DLL does occur in Binee, source is located in [pefile.go](https://github.com/carbonblack/binee/blob/master/pefile/pefile.go)
 
 # Userland Structures
 ## TIB/PEB
-Much like PE and DLL parsing, the TIB and PEB are populated in binee structures, then written to memory during initial setup of the emulator, before emulation begins. Typically a number of these values are null, and effectively hand-wave these structures until we run into a sample that requires them to be populated. As binee is developed, we expect to have more of these populated (much like hooks). The setup of the TIB and PEB (and for the PEB, creating and popluating the Ldr and associated structures) can be found in [loader.go](https://github.com/carbonblack/binee/blob/master/windows/loader.go). The golang-styles structures also exist here, and there are 32 bit and 64 bit implementationsof the ThreadInformationBlock, ProciessEnvironmentBlock, and Ldr structures (plus any supporting structures). At this current time there are no helper functions to read these structures out of the emulator memory, but there are many examples of this operation occuring throughout binee's code that can be used. 
+Much like PE and DLL parsing, the TIB and PEB are populated in Binee structures, then written to memory during initial setup of the emulator, before emulation begins. Typically a number of these values are null, and effectively hand-wave these structures until we run into a sample that requires them to be populated. As Binee is developed, we expect to have more of these populated (much like hooks). The setup of the TIB and PEB (and for the PEB, creating and populating the Ldr and associated structures) can be found in [loader.go](https://github.com/carbonblack/binee/blob/master/windows/loader.go). The golang-styles structures also exist here, and there are 32 bit and 64 bit implementations of the Thread Information Block, Process Environment Block, and Ldr structures (plus any supporting structures). At this current time there are no helper functions to read these structures out of the emulator memory, but there are many examples of this operation occurring throughout Binee's code that can be used. 
 
 Note: We use DllMain loading (not by default, use the `-l` flag) to populate some of these fields for us.
 
@@ -81,7 +81,7 @@ The primary goal of binee in it's early stages of release is to keep adding hook
 ### Single Step mode, debugger style
 We have plans to add a gdb-style debugger functionality to Binee. This would allow us to have full introspection into a binary while it is being emulated, instead of waiting for it to emulate as far as possible.
 
-### Rundll-esque behavior
+### Rundll behavior
 Being able to load and run exports within a DLL is important for emulating certain emulating artifacts within Binee
 
 ### Anti-Emulation Countermeasures
