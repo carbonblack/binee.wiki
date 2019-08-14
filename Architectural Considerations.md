@@ -1,4 +1,4 @@
-Being a process emulator, Binee does not follow loading of processes exactly as the operating system would, but has it's own way of setting up emulation. In most cases, every structure is built and stored in the emulator memory before execution starts, whereas in something like the Windows loader, it
+Being a process emulator, Binee does not follow loading of processes exactly as the operating system would, but has its own way of setting up emulation. In most cases, every structure is built and stored in the emulator memory before execution starts, whereas in something like the Windows loader, it will create proper process structures and do the parsing as it starts the process.
 # Bitness and Platform
 Binee currently supports only 32-bit Windows, but there is already much of the code that supports both 32-bit and 64-bit for this platform. There are plans to incorporate more 64-bit logic into binee, but considering a large portin of malware still use 32 bit that became the priority for this tool. The core functionality of Binee relies on 64-bit primitive types, so most of what's needed is to add logic for handling 64 bit memory for various hooks and core functionality.
 
@@ -35,7 +35,7 @@ This includes many helper functions for interfacing with the Unicorn emulator, t
 ## binee/windows 
 This is where most of the emulation code exists. Here is where the main loader code [(loader.go)](https://github.com/carbonblack/binee/blob/master/windows/loader.go), the windows emulation layer [(winemulator.go)](https://github.com/carbonblack/binee/blob/master/windows/winemulator.go), all hooks (typically the source file name coincides with the dll name where the hooks for functions reside, see [here](https://github.com/carbonblack/binee/wiki/Hooks) for more info), and subsystems reside (filesystem, registry, scheduler). Most of these are covered in the rest of this document or elsewhere in the wiki.
 
-# PE/DLL Parsing (Windows)
+# PE/DLL Parsing
 Sample PE and associated DLL's (static, from headers) are parsed and loaded into emulator memory before emulation starts. This allows Binee to have everything prepared ahead of time, and then starting the emulation once is all that's needed. 
 When parsing the PE, Binee will also recursively parse any DLL's that are listed in the headers of the PE (or subsequent DLL's), updating the Import Address Table for each parsed file to point to the right place in memory.
 
@@ -43,7 +43,7 @@ When parsing the PE, Binee will also recursively parse any DLL's that are listed
 Since around Windows 7, Microsoft added an abstraction layer DLL function reference, called Apisets. These are included at compile time and add a resolution layer to any function calls. The parsing of these apisets to resolve the proper DLL does occur in binee, source is located in [pefile.go](https://github.com/carbonblack/binee/blob/master/pefile/pefile.go)
 
 # Userland Structures
-## TIB/PEB (Windows)
+## TIB/PEB
 Much like PE and DLL parsing, the TIB and PEB are populated in binee structures, then written to memory during initial setup of the emulator, before emulation begins. Typically a number of these values are null, and effectively hand-wave these structures until we run into a sample that requires them to be populated. As binee is developed, we expect to have more of these populated (much like hooks). The setup of the TIB and PEB (and for the PEB, creating and popluating the Ldr and associated structures) can be found in [loader.go](https://github.com/carbonblack/binee/blob/master/windows/loader.go). The golang-styles structures also exist here, and there are 32 bit and 64 bit implementationsof the ThreadInformationBlock, ProciessEnvironmentBlock, and Ldr structures (plus any supporting structures). At this current time there are no helper functions to read these structures out of the emulator memory, but there are many examples of this operation occuring throughout binee's code that can be used. 
 
 Note: We use DllMain loading (not by default, use the `-l` flag) to populate some of these fields for us.
