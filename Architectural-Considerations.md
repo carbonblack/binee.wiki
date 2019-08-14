@@ -7,7 +7,7 @@ Binee currently supports only 32-bit Windows, but there is already much of the c
 This is where the default and example configuration files are located, packaged with the repository.
 ## binee/core
 ### ./cpu.go
-This is where we define the CPU manager we implemented for Binee. The CPU manager keeps track of heap and stack addresses and size, the bitness of the CPU (32 or 64 bit, represented as a integer counting the number of bytes). It also has references to the unicorn emulator itself. Register structures for handling 32 and 64 bit registers also exist in this file, along with supporting methods. It also has methods for printing out the Stack and Registers when in debug-verbose mode (`-vv`).
+This is where we define the CPU manager we implemented for Binee. The CPU manager keeps track of heap and stack addresses and size, the bitness of the CPU (32 or 64 bit, represented as an integer counting the number of bytes). It also has references to the unicorn emulator itself. Register structures for handling 32 and 64 bit registers also exist in this file, along with supporting methods. It also has methods for printing out the Stack and Registers when in debug-verbose mode (`-vv`).
 ### ./heap.go
 This where Binee's memory manager lives. Any heap operation that is done during emulation, whether hooked or otherwise (Heap Manager also deals with Windows HANDLEs), is done by the memory manager. This includes many of the malloc/free/etc. functions that you would expect for a heap.
 ## binee/pefile
@@ -52,11 +52,11 @@ Note: We use DllMain loading (not by default, use the `-l` flag) to populate som
 Typically we want as much of Binee to be configurable via configuration files. This allows us to make rapid changes to the mock OS so we can test against multiple windows versions and inputs. There are default/example YAML files (the format used for configuration) in `binee/config`. Using the `-c` flag you can specify a different configuration to use. Currently Binee can have a fully configurable 
 
 # Threading
-The thread manager in Binee is effectively a GIL implemented using a simple round-robin scheduler, where each thread has equal time slicing before a context change to another thread. The code can be found in [scheduler.go](https://github.com/carbonblack/binee/blob/master/windows/scheduler.go)
+The thread manager in Binee is effectively a GIL implemented using a simple round-robin scheduler, where each thread has equal time slicing before changing contexts to another thread. The code can be found in [scheduler.go](https://github.com/carbonblack/binee/blob/master/windows/scheduler.go)
 
 # SubSystems
 ## Handles
-Much like Windows, we treat handles as the basic building block for many of the subsystems built into Binee's mock OS. We've abstracted away most the Windows HANDLE implementation as a superstructure, yet we still store the atomic ID of this handle in the heap and it references these structures in the emulator memory.
+Much like Windows, we treat handles as the basic building block for many of the subsystems built into Binee's mock OS. We've abstracted away most of the Windows HANDLE implementation as a superstructure, yet we still store the atomic ID of this handle in the heap and it references these structures in the emulator memory.
 ```golang
 type Handle struct {
 	Path   string
@@ -89,3 +89,5 @@ As emulation becomes more popular, we anticipate anti-emulation techniques to ap
 
 ### Expanded Platform Support
 We want to add Mach-o (macOS) and ELF (*nix) support to Binee, so it will not just be Windows PE emulation in the future. We designed this tool in mind for easy swapping of emulation layers depending on the type of input file.
+
+
