@@ -46,7 +46,7 @@ Since around Windows 7, Microsoft added an abstraction layer DLL function refere
 ## TIB/PEB
 Much like PE and DLL parsing, the TIB and PEB are populated in Binee structures, then written to memory during initial setup of the emulator, before emulation begins. Typically a number of these values are null, and effectively hand-wave these structures until we run into a sample that requires them to be populated. As Binee is developed, we expect to have more of these populated (much like hooks). The setup of the TIB and PEB (and for the PEB, creating and populating the Ldr and associated structures) can be found in [loader.go](https://github.com/carbonblack/binee/blob/master/windows/loader.go). The golang-styles structures also exist here, and there are 32 bit and 64 bit implementations of the Thread Information Block, Process Environment Block, and Ldr structures (plus any supporting structures). At this current time there are no helper functions to read these structures out of the emulator memory, but there are many examples of this operation occurring throughout Binee's code that can be used. 
 
-Note: We use DllMain loading (not by default, use the `-l` flag) to populate some of these fields for us.
+Note: Binee only runs the DllMain of a DLL (not by default, use the `-l` flag) to populate some of these fields for us.
 
 # Configuration Files
 Typically we want as much of Binee to be configurable via configuration files. This allows us to make rapid changes to the mock OS so we can test against multiple windows versions and inputs. There are default/example YAML files (the format used for configuration) in `binee/config`. Using the `-c` flag you can specify a different configuration to use. Currently Binee can have a fully configurable 
