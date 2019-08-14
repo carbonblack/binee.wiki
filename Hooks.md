@@ -10,6 +10,22 @@ Binee hooks are organized by library name. All hooks for functions within a libr
 
 Note: As Windows is actively migrating kernel32 functions and into kernelbase, we opted to house hooks for both DLL's within the windows/kernelbase.go file.
 
+### The Hook Structure
+Binee's hook structure is as follows:
+```golang
+type Hook struct {
+	Name        string
+	Parameters  []string
+	Fn          func(*WinEmulator, *Instruction) bool
+	Implemented bool
+	Values      []interface{}
+	Return      uint64
+	HookStatus  string
+	Lib         string
+}
+Typically the hooks we implement in Binee use the `Parameters`, `Fn`, and `Return` fields. 
+```
+
 ### Partial Hooks
 Partial hooks are what make up most of the hooks within Binee. 
 The scaffold for creating a partial hook:
