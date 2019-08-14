@@ -56,6 +56,7 @@ In this example, to setup the default, follow these steps from the Binee project
 6. for f in \`find\`; do mv -v "$f" "\`echo $f | tr '[A-Z]' '[a-z]'\`"; done
 
 From here Binee should have everything it needs to emulate a binary. 
+
 Note: all DLL's need to be named lowercase on linux. Step 6 is required for the conversion
 
 If you want to emulate a different Windows version, follow the same steps as above, but change the `win10_32` folder to the proper version/bitness. If you want this different version to be the default for anytime Binee is ran, change the value of the `root` key in `config/win.yaml`
